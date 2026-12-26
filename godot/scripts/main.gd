@@ -54,6 +54,14 @@ func _build_world() -> void:
 	ground_mat.roughness = 0.92
 	ground.material_override = ground_mat
 	add_child(ground)
+	var floor_body := StaticBody3D.new()
+	floor_body.position.y = -0.55
+	var floor_shape := CollisionShape3D.new()
+	var floor_box := BoxShape3D.new()
+	floor_box.size = Vector3(110, 1, 110)
+	floor_shape.shape = floor_box
+	floor_body.add_child(floor_shape)
+	add_child(floor_body)
 	var grid := GridMap.new()
 	grid.name = "TacticalGrid"
 	grid.position.y = 0.015
