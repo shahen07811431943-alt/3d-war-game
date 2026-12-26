@@ -33,8 +33,8 @@ func setup(kind: UnitType, faction: int, label_text: String) -> void:
 func _ready() -> void:
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
-	shape.radius = 1.0 if unit_type == UnitType.TANK or unit_type == UnitType.CAR else 0.48
-	shape.height = 2.0 if unit_type == UnitType.SOLDIER else 1.8
+	shape.radius = 1.0 if unit_type == UnitType.ROVER or unit_type == UnitType.CAR else 0.48
+	shape.height = 2.0 if unit_type == UnitType.EXPLORER else 1.8
 	if unit_type == UnitType.AIRCRAFT:
 		shape.radius = 1.2
 		shape.height = 1.2
@@ -50,7 +50,7 @@ func _build_visual() -> void:
 	add_child(body_visual)
 	var main_color := Color(0.12, 0.72, 0.95) if team == 0 else Color(0.95, 0.28, 0.18)
 	match unit_type:
-		UnitType.SOLDIER:
+		UnitType.EXPLORER:
 			_add_box(body_visual, Vector3(0.48, 0.9, 0.34), Vector3(0, 1.0, 0), main_color)
 			_add_sphere(body_visual, 0.23, Vector3(0, 1.62, 0), Color(0.78, 0.84, 0.9))
 			_add_box(body_visual, Vector3(0.16, 0.58, 0.18), Vector3(-0.16, 0.35, 0), Color(0.12, 0.18, 0.24))
