@@ -31,6 +31,16 @@ func setup(kind: UnitType, faction: int, label_text: String) -> void:
 			move_speed = 10.0
 
 func _ready() -> void:
+	var collision := CollisionShape3D.new()
+	var shape := CapsuleShape3D.new()
+	shape.radius = 1.0 if unit_type == UnitType.TANK or unit_type == UnitType.CAR else 0.48
+	shape.height = 2.0 if unit_type == UnitType.SOLDIER else 1.8
+	if unit_type == UnitType.AIRCRAFT:
+		shape.radius = 1.2
+		shape.height = 1.2
+	collision.shape = shape
+	collision.position.y = 0.9
+	add_child(collision)
 	_build_visual()
 	floor_snap_length = 0.4
 
