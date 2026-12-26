@@ -135,9 +135,9 @@ func _spawn_armies() -> void:
 	_create_unit(StarUnit.UnitType.CAR, 0, "Scout Car", friend_positions[2])
 	_create_unit(StarUnit.UnitType.AIRCRAFT, 0, "Falcon VTOL", friend_positions[3] + Vector3(0, 5, 0))
 	for i in range(4):
-		var kind := [StarUnit.UnitType.SOLDIER, StarUnit.UnitType.TANK, StarUnit.UnitType.CAR, StarUnit.UnitType.AIRCRAFT][i]
+		var kind: int = [StarUnit.UnitType.SOLDIER, StarUnit.UnitType.TANK, StarUnit.UnitType.CAR, StarUnit.UnitType.AIRCRAFT][i]
 		var altitude := 5.0 if kind == StarUnit.UnitType.AIRCRAFT else 0.0
-		_create_unit(kind, 1, "Hostile " + str(i + 1), enemy_positions[i] + Vector3(0, altitude, 0))
+		_create_unit(kind, 1, "Rival " + str(i + 1), enemy_positions[i] + Vector3(0, altitude, 0))
 
 func _create_unit(kind: StarUnit.UnitType, faction: int, label_text: String, pos: Vector3) -> void:
 	var unit: StarUnit = UnitScript.new()
@@ -168,7 +168,7 @@ func _build_hud() -> void:
 	status_label.add_theme_font_size_override("font_size", 20)
 	column.add_child(status_label)
 	help_label = Label.new()
-	help_label.text = "Tap a friendly unit to control it  |  Switch: NEXT"
+	help_label.text = "Tap a blue unit to control it  |  Switch: NEXT"
 	help_label.add_theme_font_size_override("font_size", 13)
 	column.add_child(help_label)
 	var next_button := Button.new()
@@ -248,7 +248,7 @@ func _update_hud() -> void:
 	if units.is_empty():
 		return
 	var unit := units[selected_index]
-	var kind_name := ["SOLDIER", "TANK", "CAR", "AIRCRAFT"][unit.unit_type]
+	var kind_name: String = ["EXPLORER", "ATLAS ROVER", "SCOUT CAR", "SURVEY VTOL"][int(unit.unit_type)]
 	status_label.text = "STARFRONT  |  " + unit.unit_label + "  [" + kind_name + "]"
 
 func _unhandled_input(event: InputEvent) -> void:
