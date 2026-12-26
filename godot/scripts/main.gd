@@ -1,7 +1,6 @@
 extends Node3D
 
 const UnitScript = preload("res://scripts/unit.gd")
-const WORLD_LIMIT := 48.0
 
 var units: Array[StarUnit] = []
 var selected_index := 0
@@ -70,13 +69,73 @@ func _build_world() -> void:
 		_add_line(Vector3(i, 0.025, -50), Vector3(i, 0.025, 50), Color(0.12, 0.32, 0.38, 0.32))
 		_add_line(Vector3(-50, 0.025, i), Vector3(50, 0.025, i), Color(0.12, 0.32, 0.38, 0.32))
 	_build_base(Vector3(-25, 0, 0), Color(0.05, 0.42, 0.62))
-	_build_base(Vector3(25, 0, 0), Color(0.62, 0.16, 0.12))
+	_build_base(Vector3(25, 0, 0), Color(0.10, 0.48, 0.34))
+	_build_forest()
+	_build_landmarks()
 	for i in range(18):
 		var x := randf_range(-42, 42)
 		var z := randf_range(-42, 42)
 		if abs(x) < 12 and abs(z) < 12:
 			continue
 		_build_crystal(Vector3(x, 0, z))
+
+
+func _build_forest() -> void:
+	var trunk_mat := StandardMaterial3D.new()
+	trunk_mat.albedo_color = Color(0.22, 0.13, 0.075)
+	var leaf_colors := [Color(0.10, 0.34, 0.20), Color(0.14, 0.42, 0.24), Color(0.20, 0.39, 0.22)]
+	for i in range(85):
+		var x := randf_range(-48.0, 48.0)
+		var z := randf_range(-48.0, 48.0)
+		if (Vector2(x + 25.0, z).length() < 11.0) or (Vector2(x - 25.0, z).length() < 11.0):
+			continue
+		if abs(x) < 10.0 and abs(z) < 10.0:
+			continue
+		var scale_value := randf_range(0.75, 1.55)
+		var tree := Node3D.new()
+		tree.position = Vector3(x, 0.0, z)
+		add_child(tree)
+		var trunk := MeshInstance3D.new()
+		var trunk_mesh := CylinderMesh.new()
+		trunk_mesh.top_radius = 0.16 * scale_value
+		trunk_mesh.bottom_radius = 0.28 * scale_value
+		trunk_mesh.height = 2.2 * scale_value
+		trunk.mesh = trunk_mesh
+		trunk.position.y = 1.1 * scale_value
+		trunk.material_override = trunk_mat
+		tree.add_child(trunk)
+		var crown := MeshInstance3D.new()
+		var crown_mesh := SphereMesh.new()
+		crown_mesh.radius = 1.05 * scale_value
+		crown_mesh.height = 2.1 * scale_value
+		crown.mesh = crown_mesh
+		crown.position.y = 2.55 * scale_value
+		var leaf_mat := StandardMaterial3D.new()
+		leaf_mat.albedo_color = leaf_colors[randi() % leaf_colors.size()]
+		leaf_mat.roughness = 0.95
+		crown.material_override = leaf_mat
+		tree.add_child(crown)
+	for i in range(35):
+		var rock := MeshInstance3D.new()
+		var rock_mesh := SphereMesh.new()
+		var radius := randf_range(0.35, 1.1)
+		rock_mesh.radius = radius
+		rock_mesh.height = radius * 1.4
+		rock.mesh = rock_mesh
+		rock.position = Vector3(randf_range(-48, 48), radius * 0.45, randf_range(-48, 48))
+		var rock_mat := StandardMaterial3D.new()
+		rock_mat.albedo_color = Color(0.25, 0.30, 0.32)
+		rock.material_override = rock_mat
+		add_child(rock)
+
+func _build_landmarks() -> void:
+	# A non-combat research outpost and a marked survey landing zone.
+	_add_box(self, Vector3(9, 0.25, 9), Vector3(25, 0.18, 18), Color(0.12, 0.20, 0.23))
+	_add_box(self, Vector3(5.5, 2.8, 4.5), Vector3(25, 1.65, 18), Color(0.24, 0.37, 0.42))
+	_add_box(self, Vector3(6.0, 0.18, 5.0), Vector3(25, 3.1, 18), Color(0.38, 0.66, 0.72))
+	_add_box(self, Vector3(12, 0.12, 12), Vector3(-25, 0.08, 18), Color(0.18, 0.28, 0.31))
+	_add_box(self, Vector3(0.35, 0.16, 9), Vector3(-25, 0.2, 18), Color(0.85, 0.78, 0.30))
+	_add_box(self, Vector3(9, 0.16, 0.35), Vector3(-25, 0.2, 18), Color(0.85, 0.78, 0.30))
 
 func _add_line(a: Vector3, b: Vector3, color: Color) -> void:
 	var mesh_instance := MeshInstance3D.new()
@@ -124,20 +183,13 @@ func _add_box(parent: Node3D, size: Vector3, pos: Vector3, color: Color) -> void
 	parent.add_child(mesh_instance)
 
 func _spawn_armies() -> void:
-	var friend_positions := [
-		Vector3(-17, 0, -7), Vector3(-20, 0, 0), Vector3(-17, 0, 7), Vector3(-12, 0, -12)
+	var positions := [
+		Vector3(-17, 0, -7), Vector3(-20, 0, 0), Vector3(-17, 0, 7), Vector3(-12, 5, -12)
 	]
-	var enemy_positions := [
-		Vector3(17, 0, -7), Vector3(20, 0, 0), Vector3(17, 0, 7), Vector3(12, 0, 12)
-	]
-	_create_unit(StarUnit.UnitType.SOLDIER, 0, "Ranger", friend_positions[0])
-	_create_unit(StarUnit.UnitType.TANK, 0, "Atlas Tank", friend_positions[1])
-	_create_unit(StarUnit.UnitType.CAR, 0, "Scout Car", friend_positions[2])
-	_create_unit(StarUnit.UnitType.AIRCRAFT, 0, "Falcon VTOL", friend_positions[3] + Vector3(0, 5, 0))
-	for i in range(4):
-		var kind: int = [StarUnit.UnitType.SOLDIER, StarUnit.UnitType.TANK, StarUnit.UnitType.CAR, StarUnit.UnitType.AIRCRAFT][i]
-		var altitude := 5.0 if kind == StarUnit.UnitType.AIRCRAFT else 0.0
-		_create_unit(kind, 1, "Rival " + str(i + 1), enemy_positions[i] + Vector3(0, altitude, 0))
+	_create_unit(StarUnit.UnitType.EXPLORER, 0, "Pathfinder", positions[0])
+	_create_unit(StarUnit.UnitType.ROVER, 0, "Atlas Survey Rover", positions[1])
+	_create_unit(StarUnit.UnitType.CAR, 0, "Scout Vehicle", positions[2])
+	_create_unit(StarUnit.UnitType.AIRCRAFT, 0, "Survey VTOL", positions[3])
 
 func _create_unit(kind: StarUnit.UnitType, faction: int, label_text: String, pos: Vector3) -> void:
 	var unit: StarUnit = UnitScript.new()
@@ -168,7 +220,7 @@ func _build_hud() -> void:
 	status_label.add_theme_font_size_override("font_size", 20)
 	column.add_child(status_label)
 	help_label = Label.new()
-	help_label.text = "Tap a blue unit to control it  |  Switch: NEXT"
+	help_label.text = "Tap any exploration unit to control it  |  NEXT to switch"
 	help_label.add_theme_font_size_override("font_size", 13)
 	column.add_child(help_label)
 	var next_button := Button.new()
