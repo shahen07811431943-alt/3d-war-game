@@ -1,22 +1,15 @@
 # STARFRONT: Beyond the Frontier
 
-لعبة خيال علمي ثلاثية الأبعاد للهاتف، مبنية بمحرك Godot 4.3.
+A mobile 3D science-fiction exploration sandbox built with Godot.
 
-## النسخة التجريبية الحالية
-- ساحة مستقبلية ثلاثية الأبعاد وقواعد لفريقين.
-- أربع وحدات قابلة للاختيار: مستكشف آلي، مركبة Atlas، سيارة استطلاع، وطائرة مسح VTOL.
-- تبديل التحكم المباشر بين الوحدات الصديقة.
-- تحكم لمس على الشاشة، مع تحكم لوحة مفاتيح عند التشغيل على الحاسوب.
-- منافسة غير قتالية على استكشاف المنطقة والوصول إلى المواقع.
+## Current direction
+- Directly switch control between an explorer, survey rover, scout vehicle and survey VTOL.
+- Procedural forest, rocks, research outposts and survey landing pads.
+- Touch controls and camera tracking.
+- Non-combat exploration, mapping and rescue missions are the target gameplay loop.
 
-هذه نسخة أولية للمعاينة واختبار التحكم؛ النماذج الحالية مجسّمات مولّدة داخل Godot وليست بعد أصولاً فنية نهائية عالية التفاصيل.
+## Upstream research and planned integrations
+Third-party projects are evaluated individually. Only compatible components and assets with suitable redistribution terms are imported. See `godot/third_party_sources/ATTRIBUTION.md` after the import workflow runs.
 
-## بناء Android APK
-من GitHub:
-1. افتح تبويب **Actions**.
-2. اختر **Build STARFRONT Godot Android APK**.
-3. شغّل **Run workflow** عند الحاجة.
-4. بعد نجاح البناء، نزّل ملف **STARFRONT-Android-debug** من قسم Artifacts.
-
-## المحرك
-Godot 4.3 — Android ARM64 — Debug APK.
+## Build
+The GitHub Actions workflow exports an Android debug APK. The exported APK is a test build, not a production release.
