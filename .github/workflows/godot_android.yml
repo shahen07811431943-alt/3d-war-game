@@ -5,8 +5,13 @@ on:
     branches: [ main ]
     paths:
       - 'godot/**'
+      - 'third_party_sources/**'
       - '.github/workflows/godot_android.yml'
+      - '.github/scripts/import_upstream_sources.sh'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-godot-android:
@@ -16,6 +21,21 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Import pinned open-source components
+        shell: bash
+        run: |
+          chmod +x .github/scripts/import_upstream_sources.sh
+          .github/scripts/import_upstream_sources.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add third_party_sources
+          if ! git diff --cached --quiet; then
+            git commit -m "Import pinned open-source exploration components"
+            git push origin HEAD:main
+          fi
 
       - name: Prepare Godot export templates and settings
         run: |
