@@ -1,0 +1,49 @@
+name: Build STARFRONT Godot Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'godot/**'
+      - '.github/workflows/godot_android.yml'
+  workflow_dispatch:
+
+jobs:
+  build-godot-android:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Prepare Godot export templates and settings
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config
+          if [ -d /root/.config/godot ]; then
+            cp -a /root/.config/godot ~/.config/godot
+          fi
+          if [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/
+          fi
+          mkdir -p /root/.android
+          if [ ! -f /root/.android/debug.keystore ]; then
+            keytool -genkeypair -v -keystore /root/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Validate and export Android APK
+        working-directory: godot
+        run: |
+          mkdir -p build
+          godot --headless --editor --path . --quit
+          godot --headless --path . --export-debug "Android Debug" build/STARFRONT-debug.apk
+          test -s build/STARFRONT-debug.apk
+          ls -lh build/STARFRONT-debug.apk
+
+      - name: Upload STARFRONT APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: STARFRONT-Android-debug
+          path: godot/build/STARFRONT-debug.apk
+          if-no-files-found: error
+          retention-days: 14
