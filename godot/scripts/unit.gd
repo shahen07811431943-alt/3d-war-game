@@ -1,9 +1,9 @@
 extends CharacterBody3D
 class_name StarUnit
 
-enum UnitType { SOLDIER, TANK, CAR, AIRCRAFT }
+enum UnitType { EXPLORER, ROVER, CAR, AIRCRAFT }
 
-var unit_type: UnitType = UnitType.SOLDIER
+var unit_type: UnitType = UnitType.EXPLORER
 var team: int = 0
 var unit_label: String = "Scout"
 var is_player_controlled := false
@@ -21,9 +21,9 @@ func setup(kind: UnitType, faction: int, label_text: String) -> void:
 	team = faction
 	unit_label = label_text
 	match unit_type:
-		UnitType.SOLDIER:
+		UnitType.EXPLORER:
 			move_speed = 5.5
-		UnitType.TANK:
+		UnitType.ROVER:
 			move_speed = 3.4
 		UnitType.CAR:
 			move_speed = 8.0
@@ -57,10 +57,10 @@ func _build_visual() -> void:
 			_add_box(body_visual, Vector3(0.16, 0.58, 0.18), Vector3(0.16, 0.35, 0), Color(0.12, 0.18, 0.24))
 			_add_box(body_visual, Vector3(0.12, 0.55, 0.14), Vector3(-0.34, 1.0, 0), main_color)
 			_add_box(body_visual, Vector3(0.12, 0.55, 0.14), Vector3(0.34, 1.0, 0), main_color)
-		UnitType.TANK:
+		UnitType.ROVER:
 			_add_box(body_visual, Vector3(2.2, 0.65, 3.0), Vector3(0, 0.72, 0), Color(0.18, 0.28, 0.32))
 			_add_box(body_visual, Vector3(1.35, 0.55, 1.35), Vector3(0, 1.25, -0.15), main_color)
-			_add_box(body_visual, Vector3(0.22, 0.22, 2.0), Vector3(0, 1.35, -1.35), Color(0.35, 0.48, 0.55))
+			_add_box(body_visual, Vector3(1.0, 0.5, 0.85), Vector3(0, 1.28, -0.15), Color(0.35, 0.48, 0.55))
 			for side in [-1.0, 1.0]:
 				_add_box(body_visual, Vector3(0.34, 0.55, 3.15), Vector3(side * 1.18, 0.55, 0), Color(0.08, 0.12, 0.16))
 		UnitType.CAR:
@@ -132,8 +132,6 @@ func _physics_process(delta: float) -> void:
 		_walk_or_drive(delta)
 	if rotor:
 		rotor.rotate_y(delta * 18.0)
-	if not is_player_controlled and team == 1:
-		_ai_step(delta)
 
 func _walk_or_drive(delta: float) -> void:
 	var direction := Vector3.ZERO
