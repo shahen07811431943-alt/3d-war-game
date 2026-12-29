@@ -1,0 +1,44 @@
+name: Fetch CC0 assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and extract CC0 packs
+        run: |
+          mkdir -p /tmp/dl godot/assets/tanks/danitorres567 godot/assets/tanks/pixelmannen
+          fetch() {
+            local url="$1" name="$2" dest="$3"
+            if curl -fL --retry 3 -o "/tmp/dl/$name" "$url"; then
+              if unzip -o -q "/tmp/dl/$name" -d "$dest"; then
+                echo "OK: $name -> $dest"
+              else
+                echo "NOT A ZIP: $name"
+              fi
+            else
+              echo "FAILED: $url"
+            fi
+          }
+          fetch "https://opengameart.org/sites/default/files/low_poly_tanks.zip" low_poly_tanks.zip godot/assets/tanks/danitorres567
+          fetch "https://opengameart.org/sites/default/files/TankAndProps.zip" TankAndProps.zip godot/assets/tanks/pixelmannen
+
+      - name: Commit assets
+        run: |
+          git config user.name "asset-bot"
+          git config user.email "asset-bot@users.noreply.github.com"
+          git add godot/assets
+          if git diff --cached --quiet; then
+            echo "No new files to commit"
+          else
+            git commit -m "Import CC0 tank assets"
+            git push
+          fi
