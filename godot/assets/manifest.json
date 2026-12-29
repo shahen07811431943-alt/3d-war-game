@@ -1,0 +1,115 @@
+{
+  "style": {
+    "unit": "1 unit = 1 meter",
+    "look": "low-poly, simple materials, one shared palette (olive, sand, grey)",
+    "licenses_allowed": ["CC0", "MIT"],
+    "scale_reference": {
+      "infantry_height_m": 1.8,
+      "tank_length_m": 7,
+      "jet_wingspan_m": 10,
+      "house_height_m": 6
+    }
+  },
+  "assets": [
+    {
+      "id": "tanks_danitorres",
+      "role": "main_tank",
+      "category": "ground_vehicles",
+      "license": "CC0",
+      "source_page": "https://opengameart.org/content/low-poly-tank-assets-0",
+      "download_url": "https://opengameart.org/sites/default/files/low_poly_tanks.zip",
+      "target_dir": "assets/vehicles/tanks_danitorres",
+      "notes": "4 tanks, missiles, battle stage (verify scale on import)"
+    },
+    {
+      "id": "tank_pixelmannen",
+      "role": "light_tank",
+      "category": "ground_vehicles",
+      "license": "CC0",
+      "source_page": "https://opengameart.org/content/low-poly-tank-assets",
+      "download_url": "https://opengameart.org/sites/default/files/TankAndProps.zip",
+      "target_dir": "assets/vehicles/tank_pixelmannen",
+      "notes": "tank, bullet, sandbags (verify scale on import)"
+    },
+    {
+      "id": "air_vehicles_treesclimber",
+      "role": "jet_fighter, helicopter",
+      "category": "air",
+      "license": "CC0",
+      "source_page": "https://opengameart.org/content/3d-vehicles-under-cc0",
+      "download_url": null,
+      "target_dir": "assets/vehicles/air_treesclimber",
+      "notes": "collection page, needs manual selection of items (Cartoon Helicopter, Jumbo Jet, Low-Poly Biplane)"
+    },
+    {
+      "id": "wwii_german_tanks",
+      "role": "historical_tank",
+      "category": "ground_vehicles",
+      "license": "CC0",
+      "source_page": "https://ice-cube-games.itch.io/low-poly-wwii-german-tanks",
+      "download_url": null,
+      "target_dir": "assets/vehicles/wwii_german",
+      "notes": "itch.io page, needs manual download"
+    },
+    {
+      "id": "voxel_modern_warfare",
+      "role": "modern_tank, jet, submarine",
+      "category": "air_naval_ground",
+      "license": "CC0",
+      "source_page": "https://padadu.itch.io/voxel-pack-15-modern-warfare",
+      "download_url": null,
+      "target_dir": "assets/vehicles/voxel_modern",
+      "notes": "voxel style, may not match low-poly; needs manual download"
+    },
+    {
+      "id": "buildings_cc0",
+      "role": "village_house, city_block",
+      "category": "buildings",
+      "license": "CC0 (verify each item)",
+      "source_page": "https://opengameart.org/content/3d-assets-cc0",
+      "download_url": null,
+      "target_dir": "assets/buildings",
+      "notes": "candidate: Soviet Panel Apartment House 3D; not verified"
+    },
+    {
+      "id": "terrain_props_cc0",
+      "role": "rock, tree, bush",
+      "category": "terrain_props",
+      "license": "CC0 (verify each item)",
+      "source_page": "https://opengameart.org/content/3d-assets-cc0",
+      "download_url": null,
+      "target_dir": "assets/props",
+      "notes": "candidates: Realistic Rocks/Boulders, Vegetation Low Poly; not verified"
+    },
+    {
+      "id": "infantry",
+      "role": "soldier",
+      "category": "infantry",
+      "license": null,
+      "source_page": null,
+      "download_url": null,
+      "target_dir": "assets/infantry",
+      "notes": "NOT SOURCED: needs a CC0 or MIT low-poly soldier model"
+    },
+    {
+      "id": "naval_ships",
+      "role": "warship, carrier, boat",
+      "category": "naval",
+      "license": null,
+      "source_page": null,
+      "download_url": null,
+      "target_dir": "assets/naval",
+      "notes": "NOT SOURCED: Watercraft Kit (OGA) is a candidate, unverified"
+    },
+    {
+      "id": "audio",
+      "role": "engine, gunfire, explosion, ambience",
+      "category": "audio",
+      "license": null,
+      "source_page": null,
+      "download_url": null,
+      "target_dir": "assets/audio",
+      "notes": "NOT SOURCED: needs a CC0 sound pack"
+    }
+  ]
+}

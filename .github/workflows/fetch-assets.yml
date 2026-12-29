@@ -1,4 +1,4 @@
-name: Fetch CC0 assets
+name: Fetch planned CC0 assets
 
 on:
   workflow_dispatch:
@@ -13,23 +13,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download and extract CC0 packs
+      - name: Download entries listed in manifest
         run: |
-          mkdir -p /tmp/dl godot/assets/tanks/danitorres567 godot/assets/tanks/pixelmannen
-          fetch() {
-            local url="$1" name="$2" dest="$3"
-            if curl -fL --retry 3 -o "/tmp/dl/$name" "$url"; then
-              if unzip -o -q "/tmp/dl/$name" -d "$dest"; then
-                echo "OK: $name -> $dest"
-              else
-                echo "NOT A ZIP: $name"
-              fi
+          M=godot/assets/manifest.json
+          jq -c '.assets[] | select(.download_url != null)' "$M" | while read -r entry; do
+            id=$(echo "$entry" | jq -r .id)
+            url=$(echo "$entry" | jq -r .download_url)
+            dest="godot/$(echo "$entry" | jq -r .target_dir)"
+            mkdir -p "$dest"
+            if curl -fL --retry 3 -o "/tmp/$id.zip" "$url" && unzip -o -q "/tmp/$id.zip" -d "$dest"; then
+              n=$(find "$dest" -type f \( -iname '*.fbx' -o -iname '*.obj' -o -iname '*.glb' \) | wc -l)
+              echo "OK $id: $n model files in $dest"
             else
-              echo "FAILED: $url"
+              echo "FAILED $id: $url"
             fi
-          }
-          fetch "https://opengameart.org/sites/default/files/low_poly_tanks.zip" low_poly_tanks.zip godot/assets/tanks/danitorres567
-          fetch "https://opengameart.org/sites/default/files/TankAndProps.zip" TankAndProps.zip godot/assets/tanks/pixelmannen
+          done
 
       - name: Commit assets
         run: |
@@ -39,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No new files to commit"
           else
-            git commit -m "Import CC0 tank assets"
+            git commit -m "Import planned CC0 assets from manifest"
             git push
           fi
